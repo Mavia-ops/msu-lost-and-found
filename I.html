@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midlands State University - Lost & Found System</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --msu-navy: #002147;
+      --msu-gold: #ffcc00;
+      --msu-blue-hover: #003366;
+      --msu-light-bg: #f0f4f8;
+    }
+
+    body {
+      background-color: var(--msu-light-bg);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 1.1rem;
+      color: #212529;
+    }
+
+    /* MSU Header Styling */
+    .msu-header {
+      background-color: var(--msu-navy);
+      color: white;
+      border-bottom: 5px solid var(--msu-gold);
+      padding: 20px 0;
+    }
+
+    .brand-crest {
+      max-height: 105px;
+      object-fit: contain;
+      background: white;
+      padding: 6px;
+      border-radius: 8px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(rgba(0, 33, 71, 0.82), rgba(0, 33, 71, 0.82)), 
+                  url('input_file_0.png') center/cover no-repeat;
+      color: white;
+      padding: 75px 25px;
+      text-align: center;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .hero-banner h1 {
+      font-size: 3rem;
+      font-weight: 800;
+    }
+
+    .hero-banner p {
+      font-size: 1.35rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-pills {
+      border-bottom: 2px solid #de2e2e00;
+    }
+
+    .nav-pills .nav-link {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--msu-navy);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 4px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .nav-pills .nav-link.active {
+      background-color: var(--msu-navy);
+      color: var(--msu-gold);
+      box-shadow: 0 4px 10px rgba(0,33,71,0.3);
+    }
+
+    .nav-pills .nav-link:hover:not(.active) {
+      background-color: #e2e8f0;
+      color: var(--msu-navy);
+    }
+
+    /* Cards Styling */
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.12);
+    }
+
+    .item-img {
+      height: 250px;
+      object-fit: cover;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+
+    .match-card {
+      border: 3px solid var(--msu-gold);
+      background-color: #fffdf0;
+    }
+
+    .badge-lost {
+      background-color: #dc3545;
+      font-size: 0.95rem;
+      padding: 8px 12px;
+    }
+
+    .badge-found {
+      background-color: #198754;
+      font-size: 0.95rem;
+      padding: 8px 12px;
+    }
+
+    .contact-badge {
+      background-color: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #3730a3;
+      font-weight: bold;
+      padding: 8px;
+      border-radius: 6px;
+      display: inline-block;
+      width: 100%;
+    }
+
+    /* Form Controls */
+    .form-control, .form-select {
+      font-size: 1.1rem;
+      padding: 12px 15px;
+      border-radius: 8px;
+    }
+
+    .btn-lg-custom {
+      padding: 14px 28px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+
+    .campus-img-thumb {
+      height: 160px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar Header -->
+  <header class="msu-header sticky-top">
+    <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-3">
+        <!-- Homepage Logo Image -->
+        <img src="OIP (2).webp" alt="Midlands State University Logo" class="brand-crest shadow-sm">
+        <div>
+          <h2 class="m-0 fw-bold text-white">🏫 Midlands State University (MSU)</h2>
+          <span class="text-warning fw-semibold fs-5">Campus Lost & Found Matching Network</span>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-outline-light btn-lg" onclick="switchRole('user')" id="btn-user-mode">
+          👤 User Login/Register
+        </button>
+        <button class="btn btn-warning btn-lg fw-bold" onclick="switchRole('admin')" id="btn-admin-mode">
+          🔐 Admin Dashboard
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="container-fluid px-4 my-4">
+    <div class="hero-banner">
+      <h1>Midlands State University (MSU) Lost & Found Portal</h1>
+      <p class="mt-2">Upload images, search lost or found items, and automatically match descriptions across all MSU Campuses.</p>
+      <div class="mt-3">
+        <span class="badge bg-warning text-dark fs-6 me-2 p-2"><i class="fa-solid fa-phone me-1"></i> Hotlines: +263718837123 / +263771237792</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Portal View Container -->
+  <div class="container-fluid px-4 mb-5">
+    
+    <!-- USER PORTAL INTERFACE -->
+    <div id="user-view">
+      
+      <!-- System Tab Navigation Header -->
+      <ul class="nav nav-pills nav-fill mb-4 bg-white p-3 rounded-3 shadow-sm border" id="mainTabs" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active" id="search-tab" data-bs-toggle="tab" data-bs-target="#search-panel">
+            🔎 Search for lost/found items
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="report-lost-tab" data-bs-toggle="tab" data-bs-target="#report-lost-panel">
+            📝 Report a lost item
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="report-found-tab" data-bs-toggle="tab" data-bs-target="#report-found-panel">
+            📦 Report a found item
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="status-tab" data-bs-toggle="tab" data-bs-target="#status-panel">
+            📧 Claim/status notifications <span class="badge bg-danger ms-1" id="notification-count">2</span>
+          </button>
+        </li>
+      </ul>
+
+      <!-- TAB CONTENTS -->
+      <div class="tab-content" id="mainTabsContent">
+        
+        <!-- 🔎 TAB 1: Search & Filter Portal -->
+        <div class="tab-pane fade show active" id="search-panel">
+          <div class="card p-4 mb-4 border-start border-primary border-5">
+            <h4 class="fw-bold mb-3 text-primary"><i class="fa-solid fa-filter me-2"></i>Filter Items Database</h4>
+            <div class="row g-3">
+              <div class="col-lg-4 col-md-6">
+                <label class="form-label fw-bold">🔎 Search Keywords</label>
+                <input type="text" id="filter-search" class="form-control" placeholder="e.g. Student ID, Phone, Blue Backpack..." oninput="filterItems()">
+              </div>
+              <div class="col-lg-4 col-md-6">
+                <label class="form-label fw-bold">🏷️ Categories</label>
+                <select id="filter-category" class="form-select" onchange="filterItems()">
+                  <option value="">All Categories (ID cards, phones, laptops, etc.)</option>
+                  <option value="ID Cards">ID Cards</option>
+                  <option value="Phones">Phones</option>
+                  <option value="Laptops">Laptops</option>
+                  <option value="Books">Books</option>
+                  <option value="Wallets">Wallets</option>
+                  <option value="Keys">Keys</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="col-lg-4 col-md-12">
+                <label class="form-label fw-bold">📍 Campus/location where item was lost or found</label>
+                <select id="filter-location" class="form-select" onchange="filterItems()">
+                  <option value="">All MSU Campuses</option>
+                  <option value="Main Campus (Gweru)">Main Campus (Gweru)</option>
+                  <option value="Zvishavane Campus">Zvishavane Campus</option>
+                  <option value="Harare Campus">Harare Campus</option>
+                  <option value="Batanai Complex">Batanai Complex</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item Displays Grid -->
+          <div class="row g-4" id="items-container">
+            <!-- Items populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- 📝 TAB 2: Report Lost Item -->
+        <div class="tab-pane fade" id="report-lost-panel">
+          <div class="card p-5 border-start border-danger border-5">
+            <h3 class="mb-4 text-danger fw-bold"><i class="fa-solid fa-file-circle-exclamation me-2"></i>📝 Report a Lost Item</h3>
+            <form id="lost-form" onsubmit="handleReportSubmit(event, 'Lost')">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Item Title / Name *</label>
+                  <input type="text" id="lost-title" class="form-control" placeholder="e.g. Black Dell XPS Laptop" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">🏷️ Category *</label>
+                  <select id="lost-category" class="form-select" required>
+                    <option value="">Select Item Category</option>
+                    <option value="ID Cards">ID Cards</option>
+                    <option value="Phones">Phones</option>
+                    <option value="Laptops">Laptops</option>
+                    <option value="Books">Books</option>
+                    <option value="Wallets">Wallets</option>
+                    <option value="Keys">Keys</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">📍 Campus/location where the item was lost *</label>
+                  <select id="lost-location" class="form-select" required>
+                    <option value="Main Campus (Gweru)">Main Campus (Gweru)</option>
+                    <option value="Zvishavane Campus">Zvishavane Campus</option>
+                    <option value="Harare Campus">Harare Campus</option>
+                    <option value="Batanai Complex">Batanai Complex</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">📞 Contact Information *</label>
+                  <select id="lost-contact" class="form-select" required>
+                    <option value="+263718837123">+263718837123 (MSU Main Line)</option>
+                    <option value="+263771237792">+263771237792 (MSU Security Office)</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-bold">Detailed Object Descriptions *</label>
+                  <textarea id="lost-desc" class="form-control" rows="4" placeholder="Provide full descriptions (color, scratches, brand, serial number, unique marks) so system can match found items..." required></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-bold">📷 Upload item photos (Allows automatic image matching)</label>
+                  <input type="file" id="lost-photo" class="form-control" accept="image/*" onchange="previewImage(this, 'lost-preview')">
+                  <div class="mt-3" id="lost-preview"></div>
+                </div>
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn btn-danger btn-lg-custom w-100 shadow">
+                    <i class="fa-solid fa-magnifying-glass-chart me-2"></i> Submit & Match Lost Item
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 📦 TAB 3: Report Found Item -->
+        <div class="tab-pane fade" id="report-found-panel">
+          <div class="card p-5 border-start border-success border-5">
+            <h3 class="mb-4 text-success fw-bold"><i class="fa-solid fa-box-archive me-2"></i>📦 Report a Found Item</h3>
+            <form id="found-form" onsubmit="handleReportSubmit(event, 'Found')">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Found Object Title *</label>
+                  <input type="text" id="found-title" class="form-control" placeholder="e.g. Student ID Card (John Doe)" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">🏷️ Category *</label>
+                  <select id="found-category" class="form-select" required>
+                    <option value="">Select Item Category</option>
+                    <option value="ID Cards">ID Cards</option>
+                    <option value="Phones">Phones</option>
+                    <option value="Laptops">Laptops</option>
+                    <option value="Books">Books</option>
+                    <option value="Wallets">Wallets</option>
+                    <option value="Keys">Keys</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">📍 Campus/location where item was found *</label>
+                  <select id="found-location" class="form-select" required>
+                    <option value="Main Campus (Gweru)">Main Campus (Gweru)</option>
+                    <option value="Zvishavane Campus">Zvishavane Campus</option>
+                    <option value="Harare Campus">Harare Campus</option>
+                    <option value="Batanai Complex">Batanai Complex</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">📞 Contact Information *</label>
+                  <select id="found-contact" class="form-select" required>
+                    <option value="+263718837123">+263718837123 (MSU Main Line)</option>
+                    <option value="+263771237792">+263771237792 (MSU Security Office)</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-bold">Descriptions of Found Item *</label>
+                  <textarea id="found-desc" class="form-control" rows="4" placeholder="Enter full descriptions of the object to enable auto-matching..." required></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-bold">📷 Upload Item Photos *</label>
+                  <input type="file" id="found-photo" class="form-control" accept="image/*" onchange="previewImage(this, 'found-preview')" required>
+                  <div class="mt-3" id="found-preview"></div>
+                </div>
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn btn-success btn-lg-custom w-100 shadow">
+                    <i class="fa-solid fa-cloud-arrow-up me-2"></i> Register Found Item to System
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 📧 TAB 4: Notifications & Claims -->
+        <div class="tab-pane fade" id="status-panel">
+          <div class="card p-4">
+            <h3 class="mb-4 text-navy fw-bold"><i class="fa-solid fa-envelope-open-text me-2"></i>📧 Claim/status notifications</h3>
+            <div id="notifications-list" class="list-group">
+              <!-- Dynamically populated notifications -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 🔐 ADMIN DASHBOARD VIEW -->
+    <div id="admin-view" style="display: none;">
+      <div class="card p-5 border-start border-warning border-5 shadow-lg">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="m-0 text-dark fw-bold"><i class="fa-solid fa-user-shield me-2"></i>🔐 Admin Dashboard for Managing Reports</h2>
+          <span class="badge bg-danger fs-5 px-3 py-2">Midlands State University Security Admin</span>
+        </div>
+        
+        <!-- Campus Gallery View -->
+        <div class="mb-4 p-3 bg-light rounded-3 border">
+          <h5 class="fw-bold text-dark mb-3">🏫 Midlands State University (MSU) branding & Campuses</h5>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <img src="input_file_0.png" class="campus-img-thumb shadow-sm" alt="MSU Aerial View">
+              <small class="d-block text-center mt-1 fw-bold">Main Campus Gweru</small>
+            </div>
+            <div class="col-md-4">
+              <img src="input_file_1.png" class="campus-img-thumb shadow-sm" alt="MSU Entrance Gate">
+              <small class="d-block text-center mt-1 fw-bold">Main Gate Security Post</small>
+            </div>
+            <div class="col-md-4">
+              <img src="OIP (2).webp" class="campus-img-thumb shadow-sm" alt="Midlands State University Logo">
+              <small class="d-block text-center mt-1 fw-bold">Midlands State University Logo</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover table-striped align-middle fs-6">
+            <thead class="table-dark">
+              <tr>
+                <th>Type</th>
+                <th>Item Title</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Contact Hotline</th>
+                <th>Status</th>
+                <th>Management Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- AUTOMATED OBJECT MATCHING MODAL -->
+  <div class="modal fade" id="matchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+        <div class="modal-header bg-navy text-white">
+          <h4 class="modal-title fw-bold"><i class="fa-solid fa-diagram-project text-warning me-2"></i>Automated Matching Engine Detected Possibilities</h4>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="fs-5 text-muted">The system compared descriptions and photos. Select the matching object below if it belongs to you:</p>
+          <div id="matching-results-container" class="row g-4">
+            <!-- Dynamic Matches -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-lg" data-bs-dismiss="modal">None of these are my item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ITEM CLAIM SYSTEM MODAL -->
+  <div class="modal fade" id="claimModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h4 class="modal-title fw-bold"><i class="fa-solid fa-link me-2"></i>🔗 Item Claim System</h4>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="claim-form" onsubmit="submitClaim(event)">
+            <input type="hidden" id="claim-item-id">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Full Name & Student/Staff ID *</label>
+              <input type="text" class="form-control" required placeholder="e.g. Tendai Moyo - Reg R213940X">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Contact Phone Number *</label>
+              <select class="form-select" required>
+                <option value="+263718837123">+263718837123</option>
+                <option value="+263771237792">+263771237792</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Verification Proof / Unique Object Descriptions *</label>
+              <textarea class="form-control" rows="4" required placeholder="Describe hidden details, pin codes, internal contents, or marks not visible in uploaded photos to prove ownership..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-success btn-lg-custom w-100">Submit Verification Claim</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Application Logic JavaScript -->
+  <script>
+    // Initial Dataset
+    let items = [
+      {
+        id: 1,
+        type: "Found",
+        title: "MSU Student ID Card",
+        category: "ID Cards",
+        location: "Main Campus (Gweru)",
+        contact: "+263718837123",
+        desc: "Found outside main library. Student Name: Anotida Tinaye, Reg number: R284196B.",
+        image: "student.jpeg",
+        status: "Unclaimed"
+      },
+      {
+        id: 2,
+        type: "Found",
+        title: "HP Laptop Charger",
+        category: "Laptops",
+        location: "Main Campus (Gweru)",
+        contact: "+263771237792",
+        desc: "Black adapter left in Great Hall after lectures.",
+        image: "charger.webp",
+        status: "Unclaimed"
+      },
+      {
+        id: 3,
+        type: "Lost",
+        title: "Samsung Smartphone",
+        category: "Phones",
+        location: "Zvishavane Campus",
+        contact: "+263718837123",
+        desc: "Smartphone with cracked glass display screen.",
+        image: "samus.webp",
+        status: "Searching"
+      }
+    ];
+
+    let notifications = [
+      {
+        id: 101,
+        title: "📧 Automated Match Found!",
+        message: "An item matching your reported description (ID Cards) was registered at Main Campus Gweru. Call hotline +263718837123 or +263771237792.",
+        date: "Today"
+      },
+      {
+        id: 102,
+        title: "📧 Item Claim Request Received",
+        message: "Your claim for 'HP Laptop Charger' has been sent to MSU Administration for review.",
+        date: "Yesterday"
+      }
+    ];
+
+    // Initialization
+    document.addEventListener("DOMContentLoaded", () => {
+      renderItems(items);
+      renderAdminTable();
+      renderNotifications();
+    });
+
+    // Render Cards Grid
+    function renderItems(data) {
+      const container = document.getElementById("items-container");
+      container.innerHTML = "";
+
+      if (data.length === 0) {
+        container.innerHTML = `<div class="col-12 text-center py-5"><h3>No matching objects found in database</h3></div>`;
+        return;
+      }
+
+      data.forEach(item => {
+        const badgeClass = item.type === "Lost" ? "badge-lost" : "badge-found";
+        container.innerHTML += `
+          <div class="col-xl-4 col-md-6">
+            <div class="card h-100">
+              <img src="${item.image}" class="item-img" alt="${item.title}">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge ${badgeClass}">${item.type.toUpperCase()}</span>
+                  <small class="fw-bold text-muted"><i class="fa-solid fa-location-dot me-1"></i>${item.location}</small>
+                </div>
+                <h4 class="card-title fw-bold text-dark">${item.title}</h4>
+                <p class="card-text text-muted flex-grow-1">${item.desc}</p>
+                <div class="mb-3">
+                  <span class="badge bg-secondary p-2">🏷️ ${item.category}</span>
+                </div>
+                <div class="contact-badge mb-3">
+                  📞 Contact: ${item.contact}
+                </div>
+                ${item.type === "Found" ? 
+                  `<button class="btn btn-outline-primary btn-lg w-100 fw-bold" onclick="openClaimModal(${item.id})">
+                    <i class="fa-solid fa-hand me-1"></i> 🔗 Claim This Item
+                  </button>` : 
+                  `<span class="btn btn-light disabled btn-lg w-100 text-dark fw-bold">Owner Looking For Item</span>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Dynamic Filter
+    function filterItems() {
+      const search = document.getElementById("filter-search").value.toLowerCase();
+      const category = document.getElementById("filter-category").value;
+      const location = document.getElementById("filter-location").value;
+
+      const filtered = items.filter(item => {
+        const matchesSearch = item.title.toLowerCase().includes(search) || item.desc.toLowerCase().includes(search);
+        const matchesCategory = category === "" || item.category === category;
+        const matchesLocation = location === "" || item.location === location;
+        return matchesSearch && matchesCategory && matchesLocation;
+      });
+
+      renderItems(filtered);
+    }
+
+    // Image Upload Preview
+    function previewImage(input, targetId) {
+      const container = document.getElementById(targetId);
+      container.innerHTML = "";
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          container.innerHTML = `<img src="${e.target.result}" class="img-thumbnail" style="max-height: 220px;">`;
+        }
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    // Form Submissions & Matching
+    function handleReportSubmit(e, type) {
+      e.preventDefault();
+      const isLost = type === 'Lost';
+      const prefix = isLost ? 'lost' : 'found';
+
+      const title = document.getElementById(`${prefix}-title`).value;
+      const category = document.getElementById(`${prefix}-category`).value;
+      const location = document.getElementById(`${prefix}-location`).value;
+      const contact = document.getElementById(`${prefix}-contact`).value;
+      const desc = document.getElementById(`${prefix}-desc`).value;
+      const photoInput = document.getElementById(`${prefix}-photo`);
+
+      let imageUrl = "student.jpeg"; 
+      if (photoInput.files && photoInput.files[0]) {
+        imageUrl = URL.createObjectURL(photoInput.files[0]);
+      }
+
+      const newItem = {
+        id: Date.now(),
+        type: type,
+        title: title,
+        category: category,
+        location: location,
+        contact: contact,
+        desc: desc,
+        image: imageUrl,
+        status: "Active"
+      };
+
+      items.unshift(newItem);
+      renderItems(items);
+      renderAdminTable();
+
+      // Trigger automatic object matcher
+      runMatchingEngine(newItem);
+    }
+
+    // Automated Object Matcher Algorithm Logic
+    function runMatchingEngine(newItem) {
+      const targetType = newItem.type === "Lost" ? "Found" : "Lost";
+      
+      const matches = items.filter(item => 
+        item.type === targetType && 
+        (item.category === newItem.category || item.title.toLowerCase().includes(newItem.title.toLowerCase()))
+      );
+
+      if (matches.length > 0) {
+        const resultsContainer = document.getElementById("matching-results-container");
+        resultsContainer.innerHTML = "";
+
+        matches.forEach(m => {
+          resultsContainer.innerHTML += `
+            <div class="col-md-6">
+              <div class="card match-card p-3">
+                <img src="${m.image}" class="card-img-top item-img rounded" alt="${m.title}">
+                <div class="card-body">
+                  <span class="badge bg-success mb-2 fs-6">Description Match Confidence: High</span>
+                  <h4 class="fw-bold">${m.title}</h4>
+                  <p class="text-muted mb-1"><strong>📍 Location:</strong> ${m.location}</p>
+                  <p class="text-muted mb-2"><strong>📞 Contact:</strong> ${m.contact}</p>
+                  <p class="fs-6">${m.desc}</p>
+                  <button class="btn btn-primary btn-lg w-100 fw-bold" onclick="confirmMatch('${m.title}')">
+                    <i class="fa-solid fa-check-circle me-1"></i> Select My Object
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        const modal = new bootstrap.Modal(document.getElementById('matchModal'));
+        modal.show();
+      } else {
+        alert(`Your ${newItem.type} item report has been created. Contact numbers set to +263718837123 / +263771237792.`);
+      }
+    }
+
+    function confirmMatch(title) {
+      alert(`You selected "${title}". MSU Administration has been notified to finalize the claim.`);
+      const modalElement = document.getElementById('matchModal');
+      bootstrap.Modal.getInstance(modalElement).hide();
+    }
+
+    function openClaimModal(id) {
+      document.getElementById('claim-item-id').value = id;
+      const modal = new bootstrap.Modal(document.getElementById('claimModal'));
+      modal.show();
+    }
+
+    function submitClaim(e) {
+      e.preventDefault();
+      alert("Verification claim submitted. MSU Security hotline (+263718837123 / +263771237792) will contact you shortly.");
+      bootstrap.Modal.getInstance(document.getElementById('claimModal')).hide();
+    }
+
+    // Admin Table Handler
+    function renderAdminTable() {
+      const tbody = document.getElementById("admin-table-body");
+      tbody.innerHTML = "";
+
+      items.forEach(item => {
+        tbody.innerHTML += `
+          <tr>
+            <td><span class="badge ${item.type === 'Lost' ? 'badge-lost' : 'badge-found'}">${item.type}</span></td>
+            <td class="fw-bold">${item.title}</td>
+            <td>${item.category}</td>
+            <td>${item.location}</td>
+            <td><span class="badge bg-light text-dark border fs-6">${item.contact}</span></td>
+            <td><span class="badge bg-info text-dark fs-6">${item.status}</span></td>
+            <td>
+              <button class="btn btn-danger btn-sm" onclick="deleteItem(${item.id})">
+                <i class="fa-solid fa-trash me-1"></i> Delete
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function deleteItem(id) {
+      items = items.filter(i => i.id !== id);
+      renderItems(items);
+      renderAdminTable();
+    }
+
+    function renderNotifications() {
+      const container = document.getElementById("notifications-list");
+      container.innerHTML = "";
+      notifications.forEach(n => {
+        container.innerHTML += `
+          <div class="list-group-item p-3 mb-2 rounded-3 border">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1 text-primary fw-bold">${n.title}</h5>
+              <small class="text-muted fw-bold">${n.date}</small>
+            </div>
+            <p class="mb-1 fs-6">${n.message}</p>
+          </div>
+        `;
+      });
+    }
+
+    // Switch Role Views
+    function switchRole(role) {
+      if (role === 'admin') {
+        document.getElementById("user-view").style.display = "none";
+        document.getElementById("admin-view").style.display = "block";
+      } else {
+        document.getElementById("user-view").style.display = "block";
+        document.getElementById("admin-view").style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
